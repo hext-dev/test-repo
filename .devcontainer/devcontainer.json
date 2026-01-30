@@ -1,0 +1,21 @@
+{
+  "name": "minimal_debian",
+  "build": {
+    "dockerfile": "Dockerfile"
+  },
+  "features": {
+    "ghcr.io/devcontainers/features/docker-in-docker:2": { "moby" : false}
+  },
+  "postCreateCommand": "docker network create poc-network || echo 'Network already exists'",
+  "runArgs": [
+    "--add-host=interact.local:127.0.0.1"
+  ],
+  "customizations": {
+        "vscode": {
+            "extensions": [
+                "rust-lang.rust-analyzer",
+                "opentofu.vscode-opentofu"
+            ]
+        }
+    }
+}
